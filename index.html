@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohammad Afzaal — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wine: #5a1328;
+      --wine-dark: #360816;
+      --wine-deep: #21030c;
+      --blush: #f9dfe6;
+      --blush-2: #f2c7d4;
+      --gold: #e7c26b;
+      --gold-bright: #ffd97d;
+      --gold-dim: #b88b32;
+      --cream: #fffaf4;
+      --ink: #2c141c;
+      --muted: #6e4a55;
+      --shadow-soft: 0 18px 45px rgba(42, 7, 18, 0.16);
+      --shadow-gold: 0 10px 30px rgba(231, 194, 107, 0.3);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #1b060d;
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    .urdu-text {
+      font-family: 'Noto Nastaliq Urdu', 'Amiri', serif;
+      direction: rtl;
+      line-height: 2;
+    }
+
+    /* Top Audio & Media Bar */
+    .audio-bar {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(33, 3, 12, 0.9);
+      border: 1px solid rgba(231, 194, 107, 0.55);
+      color: var(--gold-bright);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+    }
+
+    .pill-btn {
+      all: unset;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 7px;
+      border-radius: 999px;
+    }
+
+    .pill-btn:hover { background: rgba(231, 194, 107, 0.18); }
+    .divider-pipe { width: 1px; height: 14px; background: rgba(231, 194, 107, 0.35); }
+
+    .page-nav {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 850;
+      display: flex;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(31, 5, 13, 0.92);
+      border: 1px solid rgba(231, 194, 107, 0.35);
+      max-width: 96vw;
+      overflow-x: auto;
+    }
+
+    .page-nav a {
+      text-decoration: none;
+      color: #f3dce3;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .page-nav a:hover {
+      background: rgba(231, 194, 107, 0.18);
+      color: var(--gold-bright);
+    }
+
+    .fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 700;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -24px;
+      border-radius: 70% 15% 70% 20%;
+      opacity: 0.92;
+      animation: fallPetal linear forwards;
+    }
+
+    @keyframes fallPetal {
+      0% { transform: translate3d(0, -20px, 0) rotate(0deg); opacity: 0.96; }
+      100% { transform: translate3d(var(--drift, 45px), 105vh, 0) rotate(560deg); opacity: 0; }
+    }
+
+    /* =================================================================
+       PAGE 1: DISTINCT 3D ROYAL GATE-FOLD + WAX SEAL OPENING
+       ================================================================= */
+    #page-1 {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.7), transparent 62%),
+        radial-gradient(circle at 18% 18%, #fff1f5 0%, var(--blush) 48%, var(--blush-2) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 18px 84px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rose-corner {
+      position: absolute;
+      width: 132px;
+      height: 132px;
+      pointer-events: none;
+      opacity: 0.92;
+      z-index: 2;
+    }
+    .rose-tl { top: -8px; left: -8px; }
+    .rose-tr { top: -8px; right: -8px; transform: scaleX(-1); }
+    .rose-bl { bottom: 26px; left: -10px; transform: scaleY(-1); }
+    .rose-br { bottom: 26px; right: -10px; transform: scale(-1); }
+
+    .gatefold-stage {
+      perspective: 1800px;
+      width: min(336px, 88vw);
+      height: min(410px, 57vh);
+      position: relative;
+      z-index: 5;
+      cursor: pointer;
+    }
+
+    .inner-royal-sheet {
+      position: absolute;
+      inset: 8px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f8e8c8 100%);
+      border: 1.5px solid rgba(184, 139, 50, 0.65);
+      box-shadow: 0 22px 46px rgba(42, 7, 18, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .gate-door {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      z-index: 3;
+      background: linear-gradient(160deg, #771734 0%, var(--wine) 52%, var(--wine-dark) 100%);
+      border: 1.5px solid rgba(255, 217, 125, 0.85);
+      box-shadow: 0 18px 38px rgba(42, 7, 18, 0.34);
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+      display: flex;
+      align-items: center;
+      color: var(--gold-bright);
+      padding: 14px;
+    }
+
+    .gate-left {
+      left: 0;
+      border-radius: 22px 0 0 22px;
+      transform-origin: left center;
+      justify-content: flex-start;
+    }
+
+    .gate-right {
+      right: 0;
+      border-radius: 0 22px 22px 0;
+      transform-origin: right center;
+      justify-content: flex-end;
+    }
+
+    .gatefold-stage.opened .gate-left {
+      transform: rotateY(-128deg);
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .gatefold-stage.opened .gate-right {
+      transform: rotateY(128deg);
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .wax-seal-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-bright);
+      background: radial-gradient(circle at 35% 30%, #9e2245, #470a1c 85%);
+      color: var(--gold-bright);
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4), 0 0 22px rgba(255, 217, 125, 0.35);
+      transition: transform 0.35s ease, opacity 0.4s ease;
+    }
+
+    .gatefold-stage.opened .wax-seal-btn {
+      transform: translate(-50%, -50%) scale(0.4);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .mashallah-badge {
+      display: inline-block;
+      padding: 5px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-dim);
+      background: #fff6e0;
+      font-family: 'Amiri', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--wine);
+      margin-bottom: 8px;
+    }
+
+    .open-card-btn {
+      margin-top: 20px;
+      z-index: 6;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dim));
+      color: var(--wine-deep);
+      border: none;
+      border-radius: 999px;
+      padding: 11px 24px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-gold);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    /* =================================================================
+       PAGE 2: INVITATION + 3D TILT + PHOTO 1 BLUR/ZOOM + TYPING
+       ================================================================= */
+    #page-2 {
+      min-height: 100vh;
+      background: #fdf2f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px;
+      position: relative;
+      overflow: hidden;
+      perspective: 1200px;
+    }
+
+    .photo1-bg-layer {
+      position: absolute;
+      inset: -14px;
+      background-image: url("https://i.pinimg.com/736x/f7/e9/ee/f7e9ee62a1845cff9d01a75df460cacf.jpg");
+      background-size: cover;
+      background-position: center;
+      filter: blur(6px);
+      animation: slowBgZoom 16s ease-in-out infinite alternate;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    @keyframes slowBgZoom {
+      0% { transform: scale(1.02); }
+      100% { transform: scale(1.15); }
+    }
+
+    .invite-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 252, 248, 0.94);
+      border: 1.5px solid rgba(184, 139, 50, 0.65);
+      border-radius: 22px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease;
+    }
+
+    .together-line {
+      font-family: 'Cinzel', serif;
+      font-size: 10.5px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 4px;
+    }
+
+    .typed-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(24px, 6.5vw, 31px);
+      font-weight: 700;
+      color: var(--wine);
+      line-height: 1.15;
+      min-height: 34px;
+    }
+
+    .parentage { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .amp-symbol { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; color: var(--gold-dim); margin: 2px 0; }
+
+    .invite-blessing {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(184, 139, 50, 0.45);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .urdu-blessing { font-size: 14px; color: var(--wine); margin-top: 4px; }
+
+    .mini-btn {
+      margin-top: 6px;
+      border: 1px solid rgba(90, 19, 40, 0.25);
+      background: transparent;
+      color: var(--wine);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* =================================================================
+       PAGE 3: SAVE THE DATE — TASSEL SCROLL + COUNTDOWN + CALENDAR
+       ================================================================= */
+    #page-3 {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #fff4f7 0%, #fce3ea 100%);
+      padding: 64px 18px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .section-kicker {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 4px;
+    }
+
+    .section-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(24px, 5vw, 34px);
+      color: var(--wine);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .scroll-wrapper { width: min(440px, 94vw); display: flex; flex-direction: column; align-items: center; }
+
+    .scroll-roller {
+      width: 106%;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #8c6219, #f7d87c, #b78529, #f7d87c, #8c6219);
+      box-shadow: 0 6px 14px rgba(54, 8, 22, 0.25);
+    }
+
+    .scroll-body {
+      width: 96%;
+      background: linear-gradient(180deg, #fff8e4 0%, #f9eab9 100%);
+      border-left: 3px solid var(--gold-dim);
+      border-right: 3px solid var(--gold-dim);
+      padding: 20px 18px;
+      text-align: center;
+      transition: max-height 0.7s ease;
+      max-height: 150px;
+      overflow: hidden;
+    }
+
+    .scroll-wrapper.revealed .scroll-body { max-height: 540px; padding: 24px 18px; }
+    .scroll-teaser { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-style: italic; color: var(--wine); }
+    .scroll-reveal-content { opacity: 0; transition: opacity 0.5s ease 0.2s; margin-top: 10px; }
+    .scroll-wrapper.revealed .scroll-reveal-content { opacity: 1; }
+    .wedding-date-big { font-family: 'Cinzel', serif; font-size: 20px; font-weight: 700; color: var(--wine-dark); margin: 6px 0; }
+
+    .muhurat-badge {
+      display: inline-block;
+      background: var(--wine);
+      color: var(--gold-bright);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0 16px; }
+    .cd-box { background: rgba(90, 19, 40, 0.08); border: 1px solid rgba(184, 139, 50, 0.55); border-radius: 12px; padding: 8px 4px; }
+    .cd-num { font-family: 'Cinzel', serif; font-size: 19px; font-weight: 700; color: var(--wine); display: block; }
+    .cd-label { font-size: 10px; text-transform: uppercase; color: var(--muted); }
+
+    .tassel-zone { display: flex; flex-direction: column; align-items: center; cursor: pointer; touch-action: none; }
+    .tassel-cord { width: 3px; height: 34px; background: linear-gradient(180deg, #d4a43c, #8c6219); transition: height 0.2s ease; }
+    .tassel-cap { width: 18px; height: 12px; border-radius: 6px 6px 2px 2px; background: var(--wine); border: 1px solid var(--gold); }
+    .tassel-fringe { width: 26px; height: 36px; border-radius: 0 0 12px 12px; background: repeating-linear-gradient(90deg, #e7c26b 0px, #b88b32 3px, #ffd97d 5px); }
+    .finger-hint { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--wine); animation: fingerBounce 1.5s infinite ease-in-out; }
+
+    @keyframes fingerBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* =================================================================
+       PAGE 4: WEDDING FUNCTION — SHIMMER SHEEN & SPOTLIGHT TOGGLE
+       ================================================================= */
+    #page-4 {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #fce3ea 0%, #fff6f8 100%);
+      padding: 64px 16px 84px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .fn-card {
+      width: min(375px, 92vw);
+      border-radius: 24px;
+      background: var(--cream);
+      border: 1.5px solid rgba(184, 139, 50, 0.52);
+      box-shadow: 0 20px 38px rgba(54, 8, 22, 0.16);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .fn-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 35%, rgba(255, 224, 138, 0.34) 50%, transparent 65%);
+      transform: translateX(-120%);
+      animation: sheenSweep 4.5s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes sheenSweep {
+      0%, 65% { transform: translateX(-120%); }
+      100% { transform: translateX(130%); }
+    }
+
+    .fn-card.spotlight {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 24px 48px rgba(90, 19, 40, 0.28), 0 0 26px rgba(231, 194, 107, 0.45);
+    }
+
+    .fn-art-box {
+      height: 126px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(184, 139, 50, 0.3);
+      background: #fdf6e7;
+    }
+    .fn-title { font-family: 'Cinzel', serif; font-size: 22px; font-weight: 700; color: var(--wine); margin-top: 12px; text-align: center; }
+    .fn-meta { list-style: none; font-size: 13px; color: var(--ink); display: grid; gap: 6px; margin-top: 10px; }
+    .fn-meta strong { color: var(--wine); }
+
+    /* =================================================================
+       PAGE 5: OUR STORY GALLERY — SWIPE + DOTS + AUTO SLIDESHOW
+       ================================================================= */
+    #page-5 {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #fff6f8 0%, #f8dce5 100%);
+      padding: 64px 16px 84px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .gallery-frame {
+      width: min(440px, 94vw);
+      background: var(--cream);
+      border-radius: 24px;
+      padding: 14px;
+      border: 1.5px solid rgba(184, 139, 50, 0.5);
+      box-shadow: var(--shadow-soft);
+      touch-action: pan-y;
+    }
+
+    .gallery-img-wrap {
+      width: 100%;
+      height: 275px;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #2c141c;
+    }
+
+    .gallery-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .story-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 19px;
+      color: var(--wine);
+      text-align: center;
+      margin: 14px 6px 10px;
+      min-height: 48px;
+    }
+
+    .dots-row { display: flex; justify-content: center; align-items: center; gap: 8px; }
+    .dot-btn { width: 9px; height: 9px; border-radius: 999px; border: none; background: rgba(90, 19, 40, 0.25); cursor: pointer; }
+    .dot-btn.active { width: 24px; background: var(--wine); }
+
+    /* =================================================================
+       PAGE 6: GRAND RECEPTION — GOLDEN SPARKLES & PETALS
+       ================================================================= */
+    #page-6 {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #4b0d20 0%, var(--wine-dark) 55%, var(--wine-deep) 100%);
+      color: var(--gold-bright);
+      padding: 68px 18px 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 12px var(--gold-bright);
+      animation: twinkle 2.4s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.45); }
+    }
+
+    .reception-card {
+      max-width: 460px;
+      width: 100%;
+      border: 1.5px solid rgba(231, 194, 107, 0.65);
+      border-radius: 24px;
+      padding: 32px 22px;
+      background: rgba(24, 3, 9, 0.58);
+      position: relative;
+      z-index: 2;
+    }
+
+    .reception-title { font-family: 'Cinzel', serif; font-size: clamp(26px, 6vw, 36px); font-weight: 700; color: var(--gold-bright); margin: 6px 0 16px; }
+    .reception-detail { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: #fff3d6; margin: 8px 0; }
+
+    /* =================================================================
+       PAGE 7: WEDDING LOCATION
+       ================================================================= */
+    #page-7 {
+      min-height: 92vh;
+      background: linear-gradient(180deg, #f9e4eb 0%, #fff8fa 100%);
+      padding: 64px 18px 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .location-card {
+      width: min(500px, 94vw);
+      background: var(--cream);
+      border-radius: 24px;
+      padding: 22px;
+      border: 1.5px solid rgba(184, 139, 50, 0.5);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .venue-name { font-family: 'Cinzel', serif; font-size: 21px; font-weight: 700; color: var(--wine); margin-bottom: 6px; }
+    .venue-address { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+
+    .map-box {
+      width: 100%; height: 220px; border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(184, 139, 50, 0.45); margin-bottom: 16px;
+    }
+
+    .map-box iframe { width: 100%; height: 100%; border: 0; }
+    .loc-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    .secondary-btn {
+      background: #fff; color: var(--wine); border: 1.2px solid var(--wine);
+      border-radius: 999px; padding: 9px 16px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="audio-bar">
+    <button class="pill-btn" id="musicToggle" type="button">
+      <span id="musicIcon">♪</span>
+      <span id="musicLabel">Alfaaz Off</span>
+    </button>
+    <span class="divider-pipe"></span>
+    <label class="pill-btn">
+      + MP3
+      <input type="file" id="mp3Input" accept="audio/*" hidden />
+    </label>
+    <span class="divider-pipe"></span>
+    <label class="pill-btn">
+      + Photos
+      <input type="file" id="photoInput" accept="image/*" multiple hidden />
+    </label>
+  </div>
+
+  <!-- Paste a direct .mp3 URL in src="" if hosting Alfaaz online, or use + MP3 -->
+  <audio id="bgAudio" src="" loop preload="auto"></audio>
+  <div class="fx-layer" id="fxLayer"></div>
+
+  <nav class="page-nav">
+    <a href="#page-1">1. Gatefold</a>
+    <a href="#page-2">2. Invite</a>
+    <a href="#page-3">3. Date</a>
+    <a href="#page-4">4. Reception</a>
+    <a href="#page-5">5. Story</a>
+    <a href="#page-6">6. Grand Event</a>
+    <a href="#page-7">7. Location</a>
+  </nav>
+
+  <!-- PAGE 1: 3D ROYAL GATE-FOLD + WAX SEAL -->
+  <section id="page-1">
+    <svg class="rose-corner rose-tl" viewBox="0 0 140 140" fill="none">
+      <path d="M10 120C32 80 72 44 128 24" stroke="#3b6e3c" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="96" cy="36" r="24" fill="#a81c3a"/><circle cx="96" cy="36" r="15" fill="#c9284b"/>
+      <circle cx="52" cy="88" r="18" fill="#8f1430"/>
+    </svg>
+    <svg class="rose-corner rose-tr" viewBox="0 0 140 140" fill="none">
+      <path d="M10 120C32 80 72 44 128 24" stroke="#3b6e3c" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="96" cy="36" r="24" fill="#a81c3a"/><circle cx="96" cy="36" r="15" fill="#c9284b"/>
+      <circle cx="52" cy="88" r="18" fill="#8f1430"/>
+    </svg>
+    <svg class="rose-corner rose-bl" viewBox="0 0 140 140" fill="none">
+      <path d="M10 120C32 80 72 44 128 24" stroke="#3b6e3c" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="96" cy="36" r="22" fill="#a81c3a"/><circle cx="54" cy="84" r="17" fill="#931733"/>
+    </svg>
+    <svg class="rose-corner rose-br" viewBox="0 0 140 140" fill="none">
+      <path d="M10 120C32 80 72 44 128 24" stroke="#3b6e3c" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="96" cy="36" r="22" fill="#a81c3a"/><circle cx="54" cy="84" r="17" fill="#931733"/>
+    </svg>
+
+    <div class="gatefold-stage" id="gatefoldStage" role="button" tabindex="0" aria-label="Break wax seal to open gatefold invitation">
+      <div class="inner-royal-sheet">
+        <div class="mashallah-badge">ما شاء الله</div>
+        <div class="together-line">Royal Invitation</div>
+        <div style="font-family:'Cinzel',serif; font-size:22px; font-weight:700; color:var(--wine); margin:6px 0;">Mohammad Afzaal</div>
+        <p style="font-size:12px; color:var(--muted);">Monday, 04 January 2027 • 08:00 PM</p>
+      </div>
+      <div class="gate-door gate-left">
+        <span style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:2px; writing-mode:vertical-rl; transform:rotate(180deg);">ROYAL SEAL</span>
+      </div>
+      <div class="gate-door gate-right">
+        <span style="font-family:'Cinzel',serif; font-size:11px; letter-spacing:2px; writing-mode:vertical-rl;">WEDDING CARD</span>
+      </div>
+
+      <button class="wax-seal-btn" id="waxSealBtn" type="button">BREAK<br/>SEAL</button>
+    </div>
+
+    <button class="open-card-btn" id="openGateBtn" type="button">Tap Seal to Open Invitation</button>
+  </section>
+
+  <!-- PAGE 2: INVITATION + 3D TILT + PHOTO 1 BLUR/ZOOM + TYPING -->
+  <section id="page-2">
+    <div class="photo1-bg-layer" id="page2BgZoom"></div>
+    <div class="invite-card" id="tiltCard">
+      <div class="mashallah-badge" style="padding:3px 16px; font-size:18px;">ما شاء الله</div>
+      <div class="together-line">Together with Their Families</div>
+
+      <div class="typed-name" id="typedGroom"></div>
+      <div class="parentage">Son of <strong>Mohammad Afzal</strong></div>
+
+      <div class="amp-symbol">&amp;</div>
+
+      <div class="typed-name" id="typedBride"></div>
+      <div class="parentage">Daughter of <strong>Ghulam Murtaza</strong></div>
+
+      <p class="invite-blessing">
+        Cordially invite you to grace the auspicious occasion of their wedding celebration with your presence and prayers.
+      </p>
+      <p class="urdu-text urdu-blessing">
+        آپ کی تشریف آوری اور دعاؤں کے منتظر — مع محبت، افضال اور مرتضیٰ فیملی
+      </p>
+      <p style="font-size: 12px; font-weight: 600; color: var(--wine); margin-top: 4px;">
+        With love, the Afzal and Murtaza families
+      </p>
+
+      <button class="mini-btn" id="replayTypingBtn" type="button">Replay Typing</button>
+    </div>
+  </section>
+
+  <!-- PAGE 3: SAVE THE DATE -->
+  <section id="page-3">
+    <div class="mashallah-badge" style="padding:3px 16px; font-size:18px;">ما شاء الله</div>
+    <div class="section-kicker">Save The Date • تاریخ محفوظ کر لیں</div>
+    <h2 class="section-heading">Save The Date</h2>
+
+    <div class="scroll-wrapper" id="scrollWrapper">
+      <div class="scroll-roller"></div>
+      <div class="scroll-body">
+        <div class="scroll-teaser" id="scrollTeaser">Pull or tap the golden tassel to unroll the wedding date</div>
+        <div class="scroll-reveal-content">
+          <div class="wedding-date-big">Monday, 04 January 2027</div>
+          <div class="muhurat-badge">Reception Time: 08:00 PM</div>
+          <p style="font-size: 12.5px; color: var(--muted);">White Gold Banquet, Sector 48 E Korangi, Karachi, Pakistan</p>
+
+          <div class="countdown-grid">
+            <div class="cd-box"><span class="cd-num" id="cdDays">00</span><span class="cd-label">Days</span></div>
+            <div class="cd-box"><span class="cd-num" id="cdHours">00</span><span class="cd-label">Hours</span></div>
+            <div class="cd-box"><span class="cd-num" id="cdMins">00</span><span class="cd-label">Mins</span></div>
+            <div class="cd-box"><span class="cd-num" id="cdSecs">00</span><span class="cd-label">Secs</span></div>
+          </div>
+
+          <button class="open-card-btn" id="addCalBtn" type="button" style="margin-top:0;">+ Add to Calendar</button>
+        </div>
+      </div>
+      <div class="scroll-roller"></div>
+
+      <div class="tassel-zone" id="tasselHandle">
+        <div class="tassel-cord" id="tasselCord"></div>
+        <div class="tassel-cap"></div>
+        <div class="tassel-fringe"></div>
+        <div class="finger-hint">👆 Pull or Tap Tassel</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: WEDDING FUNCTION -->
+  <section id="page-4">
+    <div class="section-kicker">Celebration • تقریب</div>
+    <h2 class="section-heading">Wedding Function</h2>
+    <article class="fn-card" id="receptionFnCard">
+      <div>
+        <div class="fn-art-box">
+          <svg width="150" height="106" viewBox="0 0 150 106" fill="none">
+            <path d="M25 20 Q75 46 125 20" stroke="#b88b32" stroke-width="3" fill="none"/>
+            <circle cx="45" cy="30" r="5" fill="#ffd97d"/>
+            <circle cx="75" cy="34" r="6" fill="#e7c26b"/>
+            <circle cx="105" cy="30" r="5" fill="#ffd97d"/>
+            <path d="M52 50 H70 L61 74 Z" fill="#ffd43b"/>
+            <line x1="61" y1="74" x2="61" y2="94" stroke="#b88b32" stroke-width="3"/>
+            <line x1="51" y1="94" x2="71" y2="94" stroke="#b88b32" stroke-width="3"/>
+            <path d="M80 50 H98 L89 74 Z" fill="#ffd43b"/>
+            <line x1="89" y1="74" x2="89" y2="94" stroke="#b88b32" stroke-width="3"/>
+            <line x1="79" y1="94" x2="99" y2="94" stroke="#b88b32" stroke-width="3"/>
+          </svg>
+        </div>
+        <h3 class="fn-title">Reception</h3>
+        <ul class="fn-meta">
+          <li><strong>Date &amp; Day:</strong> Monday, 04 January 2027</li>
+          <li><strong>Time:</strong> 08:00 PM</li>
+          <li><strong>Venue:</strong> White Gold Banquet</li>
+          <li><strong>Dress Code:</strong> Formal / Festive Traditional</li>
+        </ul>
+      </div>
+      <div style="text-align:center; margin-top:14px;">
+        <button class="mini-btn" id="toggleSpotlightBtn" type="button">✦ Toggle Golden Spotlight ✦</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- PAGE 5: OUR STORY GALLERY -->
+  <section id="page-5">
+    <div class="section-kicker">Memories • یادگار لمحات</div>
+    <h2 class="section-heading">Our Story</h2>
+    <div class="gallery-frame" id="galleryFrame">
+      <div class="gallery-img-wrap" id="storyArtWrap"></div>
+      <p class="story-caption" id="storyCaption"></p>
+      <div class="dots-row" id="storyDots"></div>
+      <div style="text-align:center; margin-top:10px;">
+        <button class="mini-btn" id="toggleSlideBtn" type="button">▶ Auto Slideshow</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 6: GRAND RECEPTION -->
+  <section id="page-6">
+    <div class="sparkle" style="top: 15%; left: 18%;"></div>
+    <div class="sparkle" style="top: 25%; right: 18%; animation-delay: 0.8s;"></div>
+    <div class="sparkle" style="bottom: 20%; left: 16%; animation-delay: 1.4s;"></div>
+    <div class="sparkle" style="bottom: 18%; right: 20%; animation-delay: 2s;"></div>
+
+    <div class="reception-card">
+      <div style="font-size: 24px; margin-bottom: 4px;">❀ ✦ ❀</div>
+      <div class="together-line" style="color: var(--gold);">An Evening of Blessings &amp; Joy</div>
+      <h2 class="reception-title">Grand Reception</h2>
+      <p class="reception-detail"><strong>Date:</strong> Monday, 04 January 2027</p>
+      <p class="reception-detail"><strong>Time:</strong> 08:00 PM</p>
+      <p class="reception-detail"><strong>Venue:</strong> White Gold Banquet</p>
+      <p class="urdu-text" style="color: #f9e3a4; font-size: 16px; margin-top: 8px;">
+        خوش آمدید — آپ کی آمد ہمارے لیے باعثِ مسرت ہوگی
+      </p>
+      <button class="open-card-btn" id="sparkleBurstBtn" type="button" style="margin-top:12px;">✦ Shower Golden Petals ✦</button>
+    </div>
+  </section>
+
+  <!-- PAGE 7: WEDDING LOCATION -->
+  <section id="page-7">
+    <div class="section-kicker">Venue &amp; Directions • مقام</div>
+    <h2 class="section-heading">Wedding Location</h2>
+    <div class="location-card">
+      <div class="venue-name">White Gold Banquet</div>
+      <p class="venue-address">White Gold Banquet, Sector 48 E Korangi, Karachi, Pakistan</p>
+      <div class="map-box">
+        <iframe
+          title="White Gold Banquet, Sector 48 E Korangi, Karachi, Pakistan Map"
+          loading="lazy"
+          src="https://maps.google.com/maps?q=White%20Gold%20Banquet%2C%20Sector%2048%20E%20Korangi%2C%20Karachi%2C%20Pakistan&t=&z=15&ie=UTF8&iwloc=&output=embed">
+        </iframe>
+      </div>
+      <div class="loc-actions">
+        <a class="open-card-btn" style="margin-top:0;" href="https://www.google.com/maps/search/?api=1&query=White+Gold+Banquet%2C+Sector+48+E+Korangi%2C+Karachi%2C+Pakistan" target="_blank" rel="noopener noreferrer">Open Google Maps Link</a>
+        <button class="secondary-btn" id="copyAddrBtn" type="button">Copy Address</button>
+      </div>
+      <p id="copyStatus" style="font-size: 12px; color: var(--wine); margin-top: 8px; min-height: 16px;"></p>
+    </div>
+  </section>
+
+  <script>
+    // Petals & Confetti FX
+    const fxLayer = document.getElementById("fxLayer");
+    const petalColors = ["#ff4d79", "#ff8fab", "#ffd166", "#e63946", "#fff3b0"];
+
+    function spawnPetals(count = 28, isConfetti = false) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "petal";
+        const size = isConfetti ? 8 + Math.random() * 6 : 10 + Math.random() * 8;
+        el.style.width = size + "px";
+        el.style.height = (isConfetti ? size * 0.65 : size * 1.25) + "px";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.background = petalColors[Math.floor(Math.random() * petalColors.length)];
+        el.style.setProperty("--drift", (Math.random() * 140 - 70) + "px");
+        const duration = 3.2 + Math.random() * 2.8;
+        el.style.animationDuration = duration + "s";
+        if (isConfetti) el.style.borderRadius = "2px";
+        fxLayer.appendChild(el);
+        setTimeout(() => el.remove(), duration * 1000 + 100);
+      }
+    }
+
+    // Audio ("Alfaaz") & Media Uploads
+    const bgAudio = document.getElementById("bgAudio");
+    const musicToggle = document.getElementById("musicToggle");
+    const musicIcon = document.getElementById("musicIcon");
+    const musicLabel = document.getElementById("musicLabel");
+    const mp3Input = document.getElementById("mp3Input");
+    const photoInput = document.getElementById("photoInput");
+    const page2BgZoom = document.getElementById("page2BgZoom");
+
+    const defaultAlfaazUrl = bgAudio.getAttribute("src") || "";
+    let currentSongTitle = "Alfaaz";
+
+    function playAlfaazAudio() {
+      const source = bgAudio.src || defaultAlfaazUrl;
+      if (!source) {
+        musicLabel.textContent = "Add Alfaaz MP3";
+        return Promise.resolve(false);
+      }
+      if (!bgAudio.src) bgAudio.src = source;
+      return bgAudio.play().then(() => {
+        musicIcon.textContent = "❚❚";
+        musicLabel.textContent = currentSongTitle;
+        return true;
+      }).catch(() => {
+        musicLabel.textContent = "Tap to Play";
+        return false;
+      });
+    }
+
+    musicToggle.addEventListener("click", () => {
+      const source = bgAudio.src || defaultAlfaazUrl;
+      if (!source) {
+        musicLabel.textContent = "Add Alfaaz MP3";
+        return;
+      }
+      if (!bgAudio.src) bgAudio.src = source;
+
+      if (bgAudio.paused) {
+        playAlfaazAudio();
+      } else {
+        bgAudio.pause();
+        musicIcon.textContent = "♪";
+        musicLabel.textContent = "Alfaaz Off";
+      }
+    });
+
+    mp3Input.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      currentSongTitle = file.name.replace(/\.[^/.]+$/, "") || "Alfaaz";
+      bgAudio.src = URL.createObjectURL(file);
+      playAlfaazAudio();
+    });
+
+    // Page 1: Gatefold & Wax Seal
+    const gatefoldStage = document.getElementById("gatefoldStage");
+    const waxSealBtn = document.getElementById("waxSealBtn");
+    const openGateBtn = document.getElementById("openGateBtn");
+
+    function openGatefold() {
+      if (gatefoldStage.classList.contains("opened")) return;
+      gatefoldStage.classList.add("opened");
+      openGateBtn.textContent = "Scroll Down to Invitation ↓";
+      spawnPetals(36, false);
+      playAlfaazAudio();
+    }
+
+    waxSealBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openGatefold();
+    });
+    gatefoldStage.addEventListener("click", openGatefold);
+    gatefoldStage.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openGatefold();
+      }
+    });
+    openGateBtn.addEventListener("click", () => {
+      if (!gatefoldStage.classList.contains("opened")) {
+        openGatefold();
+      } else {
+        document.getElementById("page-2").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    // Page 2: Typing & 3D Tilt
+    const typedGroom = document.getElementById("typedGroom");
+    const typedBride = document.getElementById("typedBride");
+    const replayTypingBtn = document.getElementById("replayTypingBtn");
+    const tiltCard = document.getElementById("tiltCard");
+
+    let typingTimers = [];
+    function clearTyping() {
+      typingTimers.forEach(clearTimeout);
+      typingTimers = [];
+    }
+
+    function runTyping(groomText = "Mohammad Afzaal", brideText = "Daughter of Ghulam Murtaza") {
+      clearTyping();
+      typedGroom.textContent = "";
+      typedBride.textContent = "";
+
+      let i = 0;
+      function typeG() {
+        if (i <= groomText.length) {
+          typedGroom.textContent = groomText.slice(0, i++);
+          typingTimers.push(setTimeout(typeG, 75));
+        } else {
+          let j = 0;
+          function typeB() {
+            if (j <= brideText.length) {
+              typedBride.textContent = brideText.slice(0, j++);
+              typingTimers.push(setTimeout(typeB, 75));
+            }
+          }
+          typingTimers.push(setTimeout(typeB, 220));
+        }
+      }
+      typeG();
+    }
+
+    replayTypingBtn.addEventListener("click", () => runTyping());
+
+    tiltCard.addEventListener("mousemove", (e) => {
+      const rect = tiltCard.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      tiltCard.style.transform = `rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg)`;
+    });
+    tiltCard.addEventListener("mouseleave", () => {
+      tiltCard.style.transform = "rotateX(0deg) rotateY(0deg)";
+    });
+
+    // Page 3: Scroll Tassel, Countdown & Calendar (.ics)
+    const scrollWrapper = document.getElementById("scrollWrapper");
+    const scrollTeaser = document.getElementById("scrollTeaser");
+    const tasselHandle = document.getElementById("tasselHandle");
+    const tasselCord = document.getElementById("tasselCord");
+    const addCalBtn = document.getElementById("addCalBtn");
+
+    function revealScroll() {
+      if (scrollWrapper.classList.contains("revealed")) return;
+      scrollWrapper.classList.add("revealed");
+      scrollTeaser.style.display = "none";
+      spawnPetals(24, false);
+    }
+
+    let pullStartY = null;
+    tasselHandle.addEventListener("pointerdown", (e) => {
+      pullStartY = e.clientY;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (pullStartY === null) return;
+      const delta = Math.max(0, Math.min(70, e.clientY - pullStartY));
+      tasselCord.style.height = (34 + delta) + "px";
+      if (delta > 32) revealScroll();
+    });
+    window.addEventListener("pointerup", () => {
+      pullStartY = null;
+      tasselCord.style.height = "34px";
+    });
+    tasselHandle.addEventListener("click", revealScroll);
+
+    const weddingTarget = new Date("2027-01-04T20:00:00+05:00").getTime();
+    const cdDays = document.getElementById("cdDays");
+    const cdHours = document.getElementById("cdHours");
+    const cdMins = document.getElementById("cdMins");
+    const cdSecs = document.getElementById("cdSecs");
+
+    function updateCountdown() {
+      const diff = Math.max(0, weddingTarget - Date.now());
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      cdDays.textContent = String(d).padStart(2, "0");
+      cdHours.textContent = String(h).padStart(2, "0");
+      cdMins.textContent = String(m).padStart(2, "0");
+      cdSecs.textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    addCalBtn.addEventListener("click", () => {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Mohammad Afzaal Wedding//EN",
+        "BEGIN:VEVENT",
+        "UID:afzaal-wedding-20270104@invite",
+        "DTSTAMP:20261215T000000Z",
+        "DTSTART:20270104T150000Z",
+        "DTEND:20270104T190000Z",
+        "SUMMARY:Mohammad Afzaal — Grand Reception",
+        "DESCRIPTION:Wedding Reception at White Gold Banquet, Sector 48 E Korangi, Karachi, Pakistan",
+        "LOCATION:White Gold Banquet, Sector 48 E Korangi, Karachi, Pakistan",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Mohammad-Afzaal-Wedding.ics";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    // Page 4: Spotlight Toggle
+    const receptionFnCard = document.getElementById("receptionFnCard");
+    const toggleSpotlightBtn = document.getElementById("toggleSpotlightBtn");
+    toggleSpotlightBtn.addEventListener("click", () => {
+      receptionFnCard.classList.toggle("spotlight");
+    });
+
+    // Page 5: Our Story Gallery + Photo Upload
+    const storyArtWrap = document.getElementById("storyArtWrap");
+    const storyCaption = document.getElementById("storyCaption");
+    const storyDots = document.getElementById("storyDots");
+    const toggleSlideBtn = document.getElementById("toggleSlideBtn");
+    const galleryFrame = document.getElementById("galleryFrame");
+
+    const fallbackSvg = `<svg width="100%" height="100%" viewBox="0 0 400 260" fill="none">
+      <rect width="400" height="260" fill="#360816"/>
+      <circle cx="200" cy="120" r="54" stroke="#ffd97d" stroke-width="3"/>
+      <text x="200" y="126" fill="#ffd97d" font-family="Amiri, serif" font-size="26" text-anchor="middle">ما شاء الله</text>
+      <text x="200" y="212" fill="#fff3d6" font-family="Cinzel, serif" font-size="15" text-anchor="middle">04 January 2027</text>
+    </svg>`;
+
+    const defaultSlides = [
+      {
+        imgUrl: "https://i.pinimg.com/736x/f7/e9/ee/f7e9ee62a1845cff9d01a75df460cacf.jpg",
+        caption: "Two families united in gratitude, grace, and lifelong blessings.",
+        svg: fallbackSvg
+      },
+      {
+        imgUrl: "https://images.pexels.com/photos/32389460/pexels-photo-32389460/free-photo-of-romantic-wedding-couple-holding-hands-close-up.jpeg",
+        caption: "Hand in hand toward a lifetime of warmth, love, and joyful memories.",
+        svg: fallbackSvg
+      },
+      {
+        imgUrl: "https://thumbs.dreamstime.com/b/bride-groom-holding-hands-close-up-couples-adorned-henna-rings-wedding-ceremony-439212749.jpg",
+        caption: "A sacred bond sealed with love — your presence and prayers complete our joy.",
+        svg: fallbackSvg
+      }
+    ];
+
+    let slides = [...defaultSlides];
+    let currentSlide = 0;
+    let slideTimer = null;
+
+    function renderDots() {
+      storyDots.innerHTML = "";
+      slides.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dot-btn" + (idx === currentSlide ? " active" : "");
+        btn.setAttribute("aria-label", `Go to memory ${idx + 1}`);
+        btn.addEventListener("click", () => goToSlide(idx));
+        storyDots.appendChild(btn);
+      });
+    }
+
+    function goToSlide(idx) {
+      currentSlide = (idx + slides.length) % slides.length;
+      const item = slides[currentSlide];
+      if (item.imgUrl) {
+        storyArtWrap.innerHTML = `<img src="${item.imgUrl}" alt="Wedding memory ${currentSlide + 1}" />`;
+        const imgEl = storyArtWrap.querySelector("img");
+        if (imgEl && item.svg) {
+          imgEl.addEventListener("error", () => {
+            storyArtWrap.innerHTML = item.svg;
+          }, { once: true });
+        }
+      } else {
+        storyArtWrap.innerHTML = item.svg || fallbackSvg;
+      }
+      storyCaption.textContent = item.caption;
+      renderDots();
+    }
+
+    toggleSlideBtn.addEventListener("click", () => {
+      if (slideTimer) {
+        clearInterval(slideTimer);
+        slideTimer = null;
+        toggleSlideBtn.textContent = "▶ Auto Slideshow";
+      } else {
+        slideTimer = setInterval(() => goToSlide(currentSlide + 1), 3200);
+        toggleSlideBtn.textContent = "❚❚ Pause Slideshow";
+      }
+    });
+
+    let touchStartX = null;
+    galleryFrame.addEventListener("pointerdown", (e) => { touchStartX = e.clientX; });
+    galleryFrame.addEventListener("pointerup", (e) => {
+      if (touchStartX === null) return;
+      const dx = e.clientX - touchStartX;
+      if (Math.abs(dx) > 40) {
+        goToSlide(currentSlide + (dx < 0 ? 1 : -1));
+      }
+      touchStartX = null;
+    });
+
+    photoInput.addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      const firstUrl = URL.createObjectURL(files[0]);
+      page2BgZoom.style.backgroundImage = `url("${firstUrl}")`;
+      page2BgZoom.style.opacity = "0.35";
+
+      const uploadedSlides = files.map((file, idx) => ({
+        imgUrl: URL.createObjectURL(file),
+        caption: `Cherished Moment ${idx + 1} — ${file.name.replace(/\.[^/.]+$/, "")}`,
+        svg: fallbackSvg
+      }));
+      slides = [...uploadedSlides, ...defaultSlides];
+      goToSlide(0);
+    });
+
+    goToSlide(0);
+
+    // Page 6: Golden Petals & Confetti Burst
+    document.getElementById("sparkleBurstBtn").addEventListener("click", () => {
+      spawnPetals(48, true);
+    });
+
+    // Page 7: Copy Address
+    const copyAddrBtn = document.getElementById("copyAddrBtn");
+    const copyStatus = document.getElementById("copyStatus");
+    const fullAddress = "White Gold Banquet, Sector 48 E Korangi, Karachi, Pakistan";
+
+    copyAddrBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(fullAddress);
+        copyStatus.textContent = "Address copied to clipboard.";
+      } catch {
+        copyStatus.textContent = fullAddress;
+      }
+    });
+
+    // Start typing once Page 2 is visible (or immediately on load)
+    const p2Observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) runTyping();
+      });
+    }, { threshold: 0.35 });
+    p2Observer.observe(document.getElementById("page-2"));
+    runTyping();
+  </script>
+</body>
+</html>
